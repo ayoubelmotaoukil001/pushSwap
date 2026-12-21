@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:56:28 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/20 23:42:05 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/21 05:58:46 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,17 @@ long	ft_atol(const char *str);
 void	ft_free_split(char **split);
 int		ft_check_duplicates(t_node *stack, int num);
 int		ft_parse_args(int argc, char **argv, t_node **a);
+void	ra(t_node **a);
+void	rb(t_node **b);
+void	rr(t_node **a, t_node **b);
+void	rra(t_node **a);
+void	rrb(t_node **b);
+void	rrr(t_node **a, t_node **b);
+void	sa(t_node **a);
+void	sb(t_node **b);
+void	ss(t_node **a, t_node **b);
+
+
+
 
 #endif
