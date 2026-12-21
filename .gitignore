@@ -1,0 +1,14 @@
+# Editor / IDE
+.vscode/
+*.swp
+*~
+
+# Build artifacts
+*.o
+*.a
+*.out
+push_swap
+checker
+
+# OS files
+.DS_Store
