@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing.c                                          :+:      :+:    :+:   */
+/*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:46:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/18 09:30:04 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/20 23:51:10 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
-#include "pushswap.h"
+#include "libft.h"
+#include "push_swap.h"
 
 int	ft_is_valid_number(const char *str)
 {
@@ -91,4 +91,46 @@ int	ft_check_duplicates(t_node *stack, int num)
 		curr = curr->next;
 	}
 	return (0);
+}
+
+int	ft_parse_args(int argc, char **argv, t_node **a)
+{
+	int		i;
+	int		j;
+	char	**nums;
+	long	n;
+
+	i = 1;
+	while (i < argc)
+	{
+		j = 0;
+		nums = ft_split(argv[i], ' ');
+		if (!nums || !nums[0])
+		{
+			ft_free_stack(a);
+			ft_free_split(nums);
+			return (0);
+		}
+		while (nums[j] != NULL)
+		{
+			if (!ft_is_valid_number(nums[j]))
+			{
+				ft_free_stack(a);
+				ft_free_split(nums);
+				return (0);
+			}
+			n = ft_atol(nums[j]);
+			if (n > INT_MAX || n < INT_MIN || ft_check_duplicates(*a, (int)n))
+			{
+				ft_free_split(nums);
+				ft_free_stack(a);
+				return (0);
+			}
+			ft_add_back(a, ft_add_node((int)n));
+			j++;
+		}
+		ft_free_split(nums);
+		i++;
+	}
+	return (1);
 }

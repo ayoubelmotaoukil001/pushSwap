@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pushSwap.h                                         :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:56:28 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/18 09:29:39 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/20 23:42:05 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSHSWAP_H
-# define PUSHSWAP_H
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-# include "libft/libft.h"
+# include "libft.h"
 # include <limits.h>
 
 typedef struct s_node
@@ -24,7 +24,10 @@ typedef struct s_node
 	struct s_node	*prev;
 }	t_node;
 
-/* parsing.c */
+t_node	*ft_add_node(int value);
+void	ft_add_back(t_node **stack, t_node *new_node);
+void	ft_free_stack(t_node **stack);
+
 int		ft_is_valid_number(const char *str);
 long	ft_atol(const char *str);
 void	ft_free_split(char **split);
