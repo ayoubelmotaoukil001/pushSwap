@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:56:28 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/21 11:22:10 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/25 01:36:42 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ typedef struct s_node
 t_node	*ft_add_node(int value);
 void	ft_add_back(t_node **stack, t_node *new_node);
 void	ft_free_stack(t_node **stack);
+int		ft_lssize(t_node *stack);
+int		ft_is_sorted(t_node *stack);
 
 int		ft_is_valid_number(const char *str);
 long	ft_atol(const char *str);
@@ -44,5 +46,8 @@ void	sb(t_node **b);
 void	ss(t_node **a, t_node **b);
 void	pa(t_node **a, t_node **b);
 void	pb(t_node **a, t_node **b);
+t_node	*find_min(t_node *stack);
+int		get_pos(t_node *stack, int target);
+void	simple(t_node **a, t_node **b);
 
 #endif

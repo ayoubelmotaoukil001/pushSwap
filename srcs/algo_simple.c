@@ -6,33 +6,11 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/25 01:04:51 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/25 01:37:59 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	ft_lssize(t_node *stack)
-{
-	int		count;
-	t_node	*curr;
-
-	count = 0;
-	curr = stack->next;
-	count++;
-	if (curr->next == curr)
-	{
-		count = 1;
-		return (count);
-	}
-	while (curr->next != stack)
-	{
-		count++;
-		curr = curr->next;
-	}
-	count++;
-	return (count);
-}
 
 t_node	*find_min(t_node *stack)
 {
@@ -101,13 +79,18 @@ void	simple(t_node **a, t_node **b)
 	t_node	*min;
 	int		pos;
 
-	while (*a != NULL)
+	if (!a || !b)
+		return ;
+	while (*a != NULL && ft_is_sorted(*a) == 0)
 	{
 		size = ft_lssize(*a);
 		min = find_min(*a);
 		pos = get_pos(*a, min->value);
 		rotate_to_top(a, pos, size);
-		pb(a, b);
+		if (!ft_is_sorted(*a))
+		{
+			pb(a, b);
+		}
 	}
 	while (*b != NULL)
 		pa(a, b);
