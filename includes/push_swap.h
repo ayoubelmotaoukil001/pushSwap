@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:56:28 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/21 05:58:46 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/21 11:22:10 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,7 @@ void	rrr(t_node **a, t_node **b);
 void	sa(t_node **a);
 void	sb(t_node **b);
 void	ss(t_node **a, t_node **b);
-
-
-
+void	pa(t_node **a, t_node **b);
+void	pb(t_node **a, t_node **b);
 
 #endif

@@ -20,11 +20,12 @@ LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
 SRCS		= srcs/parse.c \
-			  srcs/stack_init.c
+			  srcs/stack_init.c \
+			  srcs/ops_swap.c \
+			  srcs/ops_push.c \
+			  srcs/ops_rotate.c \
+			  srcs/ops_rev_rotate.c
 #SRCS		+= srcs/main.c
-#SRCS		+= srcs/ops_swap_push.c
-#SRCS		+= srcs/ops_rotate.c
-#SRCS		+= srcs/ops_rev_rotate.c
 #SRCS		+= srcs/disorder.c
 #SRCS		+= srcs/algo_simple.c
 #SRCS		+= srcs/algo_medium.c
@@ -33,7 +34,8 @@ SRCS		= srcs/parse.c \
 
 BONUS_SRCS	= srcs/parse.c \
 			  srcs/stack_init.c
-#BONUS_SRCS	+= srcs/ops_swap_push.c
+#BONUS_SRCS	+= srcs/ops_swap.c
+#BONUS_SRCS	+= srcs/ops_push.c
 #BONUS_SRCS	+= srcs/ops_rotate.c
 #BONUS_SRCS	+= srcs/ops_rev_rotate.c
 #BONUS_SRCS	+= srcs/checker_bonus.c

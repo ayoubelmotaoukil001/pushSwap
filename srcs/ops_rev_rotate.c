@@ -22,7 +22,7 @@ void	rra(t_node **a)
 	if (a != NULL && *a != NULL && (*a)->prev != *a)
 	{
 		ft_rev_rotate(a);
-		write(1, "rra\n", 3);
+		write(1, "rra\n", 4);
 	}
 }
 
@@ -31,7 +31,7 @@ void	rrb(t_node **b)
 	if (b != NULL && *b != NULL && (*b)->prev != *b)
 	{
 		ft_rev_rotate(b);
-		write(1, "rrb\n", 3);
+		write(1, "rrb\n", 4);
 	}
 }
 
@@ -51,5 +51,5 @@ void	rrr(t_node **a, t_node **b)
 		rotated = 1;
 	}
 	if (rotated == 1)
-		write(1, "rrr\n", 3);
+		write(1, "rrr\n", 4);
 }

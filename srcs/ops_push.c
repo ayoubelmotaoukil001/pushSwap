@@ -5,56 +5,53 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 04:08:15 by ayoub             #+#    #+#             */
-/*   Updated: 2026/12/21 08:31:24 by ayoub            ###   ########.fr       */
+/*   Created: 2026/12/21 04:08:15 by ael-mota          #+#    #+#             */
+/*   Updated: 2026/12/21 11:20:38 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void pa(t_node **a , t_node **b)
-    {
-        if (!b || !(*b))
-        {
-            return  ;
-        }
-         t_node *tmp = (*b) ;
-        
-        if (tmp->next == tmp)
-        {
-            *b = NULL ;
-        }
-        else{
-        t_node  *b4tmp = tmp->prev ;
-        t_node *aftemp = tmp->next ;
-        
-        b4tmp->next = aftemp ;
-        aftemp->prev= b4tmp ;
-        *b = aftemp ;
-        
-        
-        }
-        if (*a == NULL)
-        {
-            tmp->prev = tmp ;
-            tmp->next = tmp ;
-            *a= tmp ;
-        }
-        else 
-        {
-            (*a)->next= tmp;
-            tmp->prev = (*a) ;
-            t_node *afa ;
-            afa = (*a)->prev ;
-            tmp->prev= afa ;
-            afa->next = tmp ;
-            *a=tmp ;
-            
-        }
-        write(1,"pa\n",3);
-        
-        
+static void	push(t_node **dst, t_node **src)
+{
+	t_node	*temp;
 
-        
-        
-    }
+	temp = *src;
+	if (temp->next == temp)
+		*src = NULL;
+	else
+	{
+		temp->prev->next = temp->next;
+		temp->next->prev = temp->prev;
+		*src = temp->next;
+	}
+	if (*dst == NULL)
+	{
+		temp->next = temp;
+		temp->prev = temp;
+	}
+	else
+	{
+		temp->next = *dst;
+		temp->prev = (*dst)->prev;
+		(*dst)->prev->next = temp;
+		(*dst)->prev = temp;
+	}
+	*dst = temp;
+}
+
+void	pa(t_node **a, t_node **b)
+{
+	if (!b || !(*b) || !a)
+		return ;
+	push(a, b);
+	write(1, "pa\n", 3);
+}
+
+void	pb(t_node **a, t_node **b)
+{
+	if (!a || !(*a) || !b)
+		return ;
+	push(b, a);
+	write(1, "pb\n", 3);
+}
