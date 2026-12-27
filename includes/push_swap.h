@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:56:28 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/25 01:36:42 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/26 03:47:57 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,16 @@ void	ss(t_node **a, t_node **b);
 void	pa(t_node **a, t_node **b);
 void	pb(t_node **a, t_node **b);
 t_node	*find_min(t_node *stack);
+t_node	*find_max(t_node *stack);
 int		get_pos(t_node *stack, int target);
 void	simple(t_node **a, t_node **b);
+void	index_stack(t_node *stack);
+int		ft_sqrt(int size);
+int		get_chunk_size(t_node *stack);
+void	push_chunks_to_b(t_node **a, t_node **b, int chunk_size);
+void	push_back_to_a(t_node **a, t_node **b);
+void	medium(t_node **a, t_node **b);
+void	sort_three(t_node **a);
+void	sort_five(t_node **a, t_node **b);
 
 #endif
