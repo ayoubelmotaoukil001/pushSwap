@@ -15,13 +15,13 @@
 static void	run_strategy(t_node **a, t_node **b, t_config *cfg)
 {
 	if (cfg->strategy == START_SIMPLE)
-		simple(a, b);
+		simple(a, b, cfg);
 	else if (cfg->strategy == START_MEDIUM)
-		medium(a, b);
+		medium(a, b, cfg);
 	else if (cfg->strategy == START_COMPLEX)
-		complex(a, b);
+		complex(a, b, cfg);
 	else
-		adaptive(a, b);
+		adaptive(a, b, cfg);
 }
 
 int	main(int argc, char **argv)

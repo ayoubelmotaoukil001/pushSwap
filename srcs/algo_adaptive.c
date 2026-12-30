@@ -39,7 +39,7 @@ double	compute_disorder(t_node *a)
 	return (miss / paires);
 }
 
-void	adaptive(t_node **a, t_node **b)
+void	adaptive(t_node **a, t_node **b, t_config *cfg)
 {
 	double	dis;
 
@@ -47,9 +47,9 @@ void	adaptive(t_node **a, t_node **b)
 		return ;
 	dis = compute_disorder(*a);
 	if (dis < 0.2)
-		simple(a, b);
+		simple(a, b, cfg);
 	else if (dis >= 0.2 && dis < 0.5)
-		medium(a, b);
+		medium(a, b, cfg);
 	else
-		complex(a, b);
+		complex(a, b, cfg);
 }

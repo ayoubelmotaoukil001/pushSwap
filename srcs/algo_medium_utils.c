@@ -52,7 +52,7 @@ t_node	*find_max(t_node *stack)
 	return (max);
 }
 
-void	sort_three(t_node **a)
+void	sort_three(t_node **a, t_config *cfg)
 {
 	int	first;
 	int	second;
@@ -62,14 +62,14 @@ void	sort_three(t_node **a)
 	second = (*a)->next->value;
 	third = (*a)->next->next->value;
 	if (first > second && first > third)
-		ra(a);
+		ra(a, cfg);
 	else if (second > first && second > third)
-		rra(a);
+		rra(a, cfg);
 	if ((*a)->value > (*a)->next->value)
-		sa(a);
+		sa(a, cfg);
 }
 
-void	sort_five(t_node **a, t_node **b)
+void	sort_five(t_node **a, t_node **b, t_config *cfg)
 {
 	int		size;
 	int		pos;
@@ -83,16 +83,16 @@ void	sort_five(t_node **a, t_node **b)
 		if (pos > size / 2)
 		{
 			while (pos++ < size)
-				rra(a);
+				rra(a, cfg);
 		}
 		else
 		{
 			while (pos-- > 0)
-				ra(a);
+				ra(a, cfg);
 		}
-		pb(a, b);
+		pb(a, b, cfg);
 	}
-	sort_three(a);
+	sort_three(a, cfg);
 	while (*b != NULL)
-		pa(a, b);
+		pa(a, b, cfg);
 }

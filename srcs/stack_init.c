@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
+/*   By: ael-mota <ael-mota@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 08:12:49 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/30 16:40:00 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/30 17:56:52 by ael-mota         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,39 +74,11 @@ int	ft_is_sorted(t_node *stack)
 	return (1);
 }
 
-void	rank_stack_idx(t_node *stack_a)
-{
-	t_node		*curr;
-	t_node		*cmp;
-	int			rank;
-
-	if (!stack_a)
-		return ;
-	curr = stack_a;
-	while (curr)
-	{
-		rank = 0;
-		cmp = stack_a;
-		while (cmp)
-		{
-			if (cmp->value < curr->value)
-				rank ++;
-			cmp = cmp->next;
-			if (cmp == stack_a)
-				cmp = NULL;
-		}
-		curr->index = rank;
-		curr = curr->next;
-		if (curr == stack_a)
-			curr = NULL;
-	}
-}
-
 int	stack_init(int argc, char **argv, t_node **stack_a, t_config *cfg)
 {
-	int		start_idx;
-	
-	start_idx = parse_flags(argc , argv, cfg);
+	int	start_idx;
+
+	start_idx = parse_flags(argc, argv, cfg);
 	if (start_idx == -1)
 		return (-1);
 	if (parse_args(argc, argv, start_idx, stack_a) == -1)
@@ -114,7 +86,5 @@ int	stack_init(int argc, char **argv, t_node **stack_a, t_config *cfg)
 		ft_free_stack(stack_a);
 		return (-1);
 	}
-	
-	rank_stack_idx(*stack_a);
 	return (0);
 }

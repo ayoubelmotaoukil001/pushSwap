@@ -25,7 +25,7 @@ int	get_size_of_number(int n)
 	return (i);
 }
 
-void	complex(t_node **a, t_node **b)
+void	complex(t_node **a, t_node **b, t_config *cfg)
 {
 	int	size;
 	int	i;
@@ -42,13 +42,13 @@ void	complex(t_node **a, t_node **b)
 		while (h < size)
 		{
 			if ((((*a)->index >> i) & 1) == 1)
-				ra(a);
+				ra(a, cfg);
 			else
-				pb(a, b);
+				pb(a, b, cfg);
 			h++;
 		}
 		while (*b)
-			pa(a, b);
+			pa(a, b, cfg);
 		i++;
 	}
 }

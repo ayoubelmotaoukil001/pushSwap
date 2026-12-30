@@ -29,23 +29,27 @@ static void	swap_ls(t_node **stack)
 	sec->index = ti;
 }
 
-void	sa(t_node **a)
+void	sa(t_node **a, t_config *cfg)
 {
 	if (!a || !(*a) || (*a)->next == (*a))
 		return ;
 	swap_ls(a);
 	write(1, "sa\n", 3);
+	cfg->ops.sa++;
+	cfg->ops.total++;
 }
 
-void	sb(t_node **b)
+void	sb(t_node **b, t_config *cfg)
 {
 	if (!b || !(*b) || (*b)->next == (*b))
 		return ;
 	swap_ls(b);
 	write(1, "sb\n", 3);
+	cfg->ops.sb++;
+	cfg->ops.total++;
 }
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_node **a, t_node **b, t_config *cfg)
 {
 	int	swapped;
 
@@ -61,5 +65,9 @@ void	ss(t_node **a, t_node **b)
 		swapped = 1;
 	}
 	if (swapped == 1)
+	{
 		write(1, "ss\n", 3);
+		cfg->ops.ss++;
+		cfg->ops.total++;
+	}
 }

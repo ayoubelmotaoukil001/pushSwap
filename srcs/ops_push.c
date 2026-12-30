@@ -40,18 +40,22 @@ static void	push(t_node **dst, t_node **src)
 	*dst = temp;
 }
 
-void	pa(t_node **a, t_node **b)
+void	pa(t_node **a, t_node **b, t_config *cfg)
 {
 	if (!b || !(*b) || !a)
 		return ;
 	push(a, b);
 	write(1, "pa\n", 3);
+	cfg->ops.pa++;
+	cfg->ops.total++;
 }
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_node **a, t_node **b, t_config *cfg)
 {
 	if (!a || !(*a) || !b)
 		return ;
 	push(b, a);
 	write(1, "pb\n", 3);
+	cfg->ops.pb++;
+	cfg->ops.total++;
 }

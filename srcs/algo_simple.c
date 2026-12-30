@@ -53,13 +53,13 @@ int	get_pos(t_node *stack, int target)
 	return (-1);
 }
 
-static void	rotate_to_top(t_node **a, int pos, int size)
+static void	rotate_to_top(t_node **a, int pos, int size, t_config *cfg)
 {
 	if (pos > size / 2)
 	{
 		while (pos < size)
 		{
-			rra(a);
+			rra(a, cfg);
 			pos++;
 		}
 	}
@@ -67,13 +67,13 @@ static void	rotate_to_top(t_node **a, int pos, int size)
 	{
 		while (pos > 0)
 		{
-			ra(a);
+			ra(a, cfg);
 			pos--;
 		}
 	}
 }
 
-void	simple(t_node **a, t_node **b)
+void	simple(t_node **a, t_node **b, t_config *cfg)
 {
 	int		size;
 	t_node	*min;
@@ -86,12 +86,12 @@ void	simple(t_node **a, t_node **b)
 		size = ft_lssize(*a);
 		min = find_min(*a);
 		pos = get_pos(*a, min->value);
-		rotate_to_top(a, pos, size);
+		rotate_to_top(a, pos, size, cfg);
 		if (!ft_is_sorted(*a))
 		{
-			pb(a, b);
+			pb(a, b, cfg);
 		}
 	}
 	while (*b != NULL)
-		pa(a, b);
+		pa(a, b, cfg);
 }

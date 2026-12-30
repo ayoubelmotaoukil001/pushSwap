@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algo_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
+/*   By: ael-mota <ael-mota@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/30 02:04:15 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/30 18:04:53 by ael-mota         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,17 @@ void	index_stack(t_node *stack)
 	t_node	*cmp;
 	int		i;
 	int		j;
+	int		size;
 
-	if (!stack)
-		return ;
+	size = ft_lssize(stack);
 	curr = stack;
 	i = 0;
-	while (i < ft_lssize(stack))
+	while (i < size)
 	{
 		curr->index = 0;
 		cmp = stack;
 		j = 0;
-		while (j < ft_lssize(stack))
+		while (j < size)
 		{
 			if (curr->value > cmp->value)
 				curr->index++;
@@ -40,7 +40,7 @@ void	index_stack(t_node *stack)
 	}
 }
 
-void	push_chunks_to_b(t_node **a, t_node **b, int chunk_size)
+void	push_chunks_to_b(t_node **a, t_node **b, int chunk_size, t_config *cfg)
 {
 	int	size;
 	int	i;
@@ -51,21 +51,21 @@ void	push_chunks_to_b(t_node **a, t_node **b, int chunk_size)
 	{
 		if ((*a)->index <= i)
 		{
-			pb(a, b);
-			rb(b);
+			pb(a, b, cfg);
+			rb(b, cfg);
 			i++;
 		}
 		else if ((*a)->index <= chunk_size + i)
 		{
-			pb(a, b);
+			pb(a, b, cfg);
 			i++;
 		}
 		else
-			ra(a);
+			ra(a, cfg);
 	}
 }
 
-void	push_back_to_a(t_node **a, t_node **b)
+void	push_back_to_a(t_node **a, t_node **b, t_config *cfg)
 {
 	int		size;
 	int		pos;
@@ -79,18 +79,18 @@ void	push_back_to_a(t_node **a, t_node **b)
 		if (pos > size / 2)
 		{
 			while (pos++ < size)
-				rrb(b);
+				rrb(b, cfg);
 		}
 		else
 		{
 			while (pos-- > 0)
-				rb(b);
+				rb(b, cfg);
 		}
-		pa(a, b);
+		pa(a, b, cfg);
 	}
 }
 
-void	medium(t_node **a, t_node **b)
+void	medium(t_node **a, t_node **b, t_config *cfg)
 {
 	int	chunk_s;
 	int	size;
@@ -99,16 +99,16 @@ void	medium(t_node **a, t_node **b)
 		return ;
 	size = ft_lssize(*a);
 	if (size == 2)
-		sa(a);
+		sa(a, cfg);
 	else if (size == 3)
-		sort_three(a);
+		sort_three(a, cfg);
 	else if (size <= 5)
-		sort_five(a, b);
+		sort_five(a, b, cfg);
 	else
 	{
 		index_stack(*a);
 		chunk_s = get_chunk_size(*a);
-		push_chunks_to_b(a, b, chunk_s);
-		push_back_to_a(a, b);
+		push_chunks_to_b(a, b, chunk_s, cfg);
+		push_back_to_a(a, b, cfg);
 	}
 }
