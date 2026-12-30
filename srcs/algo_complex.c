@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/30 07:58:50 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/30 11:07:45 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	get_size_of_number(int n)
 	return (i);
 }
 
-void	radix_sort(t_node **a, t_node **b)
+void	complex(t_node **a, t_node **b)
 {
 	int	size;
 	int	i;
