@@ -19,6 +19,8 @@ LIBFT		= libft/libft.a
 
 SRCS		= srcs/main.c \
 			  srcs/parse.c \
+			  srcs/parsing_utils.c \
+			  srcs/push_swap_utils.c \
 			  srcs/stack_init.c \
 			  srcs/disorder.c \
 			  srcs/ops_swap.c \
@@ -32,6 +34,8 @@ SRCS		= srcs/main.c \
 			  srcs/algo_adaptive.c
 
 BONUS_SRCS	= srcs/parse.c \
+			  srcs/parsing_utils.c \
+			  srcs/push_swap_utils.c \
 			  srcs/stack_init.c \
 			  srcs/ops_swap.c \
 			  srcs/ops_push.c \

@@ -3,134 +3,112 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
+/*   By: sel-khya <sel-khya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 09:46:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/20 23:51:10 by ayoub            ###   ########.fr       */
+/*   Created: 2026/12/21 10:31:31 by sel-khya          #+#    #+#             */
+/*   Updated: 2026/12/23 10:49:50 by sel-khya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
 
-int	ft_is_valid_number(const char *str)
-{
-	int	i;
 
-	if (!str)
-		return (0);
-	i = 0;
-	if (str[i] == '+' || str[i] == '-')
-		i++;
-	if (str[i] == '\0')
-		return (0);
-	while (str[i] != '\0')
-	{
-		if (!ft_isdigit(str[i]))
-			return (0);
-		i++;
-	}
-	return (1);
+int parse_flags(int argc, char **argv, t_config *cfg)
+{
+    int         i;
+
+    cfg->strategy = START_NONE;
+    cfg->bench = 0;
+    i = 1;
+    while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
+    {
+        if (ft_strcmp(argv[i], "--bench") == 0)
+        {
+            if (cfg->bench)
+                return (-1);
+            cfg->bench = 1;
+        }
+        else if (set_strategy(&argv[i], cfg) == -1)
+            return (-1);
+        i++;
+    }
+    if (cfg->strategy == START_NONE)
+        cfg->strategy = START_ADAPTIVE;
+    return (i);
 }
 
-long	ft_atol(const char *str)
+int parse_args(int argc, char **argv, int start, t_node **start_a)
 {
-	size_t	i;
-	int		sign;
-	long	res;
-	int		digits;
+    char        **tokens;
+    int         i;
 
-	i = 0;
-	sign = 1;
-	res = 0;
-	digits = 0;
-	if (str[i] == '-' || str[i] == '+')
-	{
-		if (str[i] == '-')
-			sign = -1;
-		i++;
-	}
-	while (ft_isdigit(str[i]))
-	{
-		res = (res * 10) + (str[i++] - '0');
-		digits++;
-		if (digits > 11)
-			return (2147483648L);
-	}
-	return (res * sign);
+    if (start >= argc)
+        return (-1);
+    i = start;
+    while (i < argc)
+    {
+        tokens = ft_split(argv[i], ' ');
+        if (!tokens || !tokens[0])
+        {
+            free_tokens(tokens);
+            return (-1);
+        }
+        if (process_tokens(tokens, start_a) == -1)
+        {
+            free_tokens(tokens);
+            return (-1);
+        }
+        free_tokens(tokens);
+        i++;
+    }
+	return (0);
 }
 
-void	ft_free_split(char **split)
+int	process_tokens(char **tokens, t_node **start_a)
 {
-	int	i;
+	int                j;
+	long            num;
 
-	if (split == NULL)
-		return ;
-	i = 0;
-	while (split[i] != NULL)
+	j = 0;
+	while (tokens[j])
 	{
-		free(split[i]);
-		i++;
-	}
-	free(split);
-}
-
-int	ft_check_duplicates(t_node *stack, int num)
-{
-	t_node	*curr;
-
-	if (!stack)
-		return (0);
-	if (stack->value == num)
-		return (1);
-	curr = stack->next;
-	while (curr != stack)
-	{
-		if (curr->value == num)
-			return (1);
-		curr = curr->next;
+		if (!is_valid_syntax(tokens[j]))
+			return (-1);
+		num = ft_atol(tokens[j]);
+		if (num < INT_MIN || num > INT_MAX)
+			return (-1);
+		if (has_duplicate(*start_a, (int)num))
+			return (-1);
+		if (append_tokens(start_a, (int)num) == -1)
+			return (-1);
+		j++;
 	}
 	return (0);
 }
 
-int	ft_parse_args(int argc, char **argv, t_node **a)
+int	append_tokens(t_node **start, int value)
 {
-	int		i;
-	int		j;
-	char	**nums;
-	long	n;
+	t_node		*new_node;
+	t_node		*last;
+	
+	if (!start)
+		return (-1);
+	new_node = ft_add_node(value);
+	if(!new_node)
+		return (-1);
+	if (!*start) // list is empty
+    {
+		new_node->next = new_node;
+		new_node->prev = new_node;
+		*start = new_node;
+		return (1);
+    }
+	// list is not empty;
+	last = (*start)->prev;
+	new_node->next = *start;
+	new_node->prev = last;
+	last->next = new_node;
+	(*start)->prev = new_node;
 
-	i = 1;
-	while (i < argc)
-	{
-		j = 0;
-		nums = ft_split(argv[i], ' ');
-		if (!nums || !nums[0])
-		{
-			ft_free_stack(a);
-			ft_free_split(nums);
-			return (0);
-		}
-		while (nums[j] != NULL)
-		{
-			if (!ft_is_valid_number(nums[j]))
-			{
-				ft_free_stack(a);
-				ft_free_split(nums);
-				return (0);
-			}
-			n = ft_atol(nums[j]);
-			if (n > INT_MAX || n < INT_MIN || ft_check_duplicates(*a, (int)n))
-			{
-				ft_free_split(nums);
-				ft_free_stack(a);
-				return (0);
-			}
-			ft_add_back(a, ft_add_node((int)n));
-			j++;
-		}
-		ft_free_split(nums);
-		i++;
-	}
 	return (1);
 }
