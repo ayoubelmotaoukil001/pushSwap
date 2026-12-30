@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/26 03:47:18 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/30 02:04:15 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,21 @@ void	index_stack(t_node *stack)
 	if (!stack)
 		return ;
 	curr = stack;
-	i = ft_lssize(stack);
-	while (i-- > 0)
+	i = 0;
+	while (i < ft_lssize(stack))
 	{
 		curr->index = 0;
 		cmp = stack;
-		j = ft_lssize(stack);
-		while (j-- > 0)
+		j = 0;
+		while (j < ft_lssize(stack))
 		{
 			if (curr->value > cmp->value)
 				curr->index++;
 			cmp = cmp->next;
+			j++;
 		}
 		curr = curr->next;
+		i++;
 	}
 }
 
