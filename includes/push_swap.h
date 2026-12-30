@@ -58,5 +58,7 @@ void	push_back_to_a(t_node **a, t_node **b);
 void	medium(t_node **a, t_node **b);
 void	sort_three(t_node **a);
 void	sort_five(t_node **a, t_node **b);
+int		get_size_of_number(int n);
+void	radix_sort(t_node **a, t_node **b);
 
 #endif
