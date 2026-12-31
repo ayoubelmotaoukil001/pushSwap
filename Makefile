@@ -22,7 +22,6 @@ SRCS		= srcs/main.c \
 			  srcs/push_swap_utils.c \
 			  srcs/ft_split.c \
 			  srcs/stack_init.c \
-			  srcs/disorder.c \
 			  srcs/ops_swap.c \
 			  srcs/ops_push.c \
 			  srcs/ops_rotate.c \
