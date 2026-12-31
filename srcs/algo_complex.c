@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/30 11:07:45 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/31 15:32:59 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,11 @@ int	get_size_of_number(int n)
 	return (i);
 }
 
-void	complex(t_node **a, t_node **b, t_config *cfg)
+static void	radix_sort(t_node **a, t_node **b, int size, t_config *cfg)
 {
-	int	size;
 	int	i;
 	int	h;
 
-	if (!a || !b || !*a || ft_is_sorted(*a))
-		return ;
-	index_stack(*a);
-	size = ft_lssize(*a);
 	i = 0;
 	while (i < get_size_of_number(size - 1))
 	{
@@ -50,5 +45,25 @@ void	complex(t_node **a, t_node **b, t_config *cfg)
 		while (*b)
 			pa(a, b, cfg);
 		i++;
+	}
+}
+
+void	complex(t_node **a, t_node **b, t_config *cfg)
+{
+	int	size;
+
+	if (!a || !b || !*a || ft_is_sorted(*a))
+		return ;
+	size = ft_lssize(*a);
+	if (size == 2)
+		sa(a, cfg);
+	else if (size == 3)
+		sort_three(a, cfg);
+	else if (size <= 5)
+		sort_five(a, b, cfg);
+	else
+	{
+		index_stack(*a);
+		radix_sort(a, b, size, cfg);
 	}
 }

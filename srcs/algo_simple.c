@@ -6,7 +6,7 @@
 /*   By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/26 03:12:05 by ayoub            ###   ########.fr       */
+/*   Updated: 2026/12/31 15:32:06 by ayoub            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,14 +73,12 @@ static void	rotate_to_top(t_node **a, int pos, int size, t_config *cfg)
 	}
 }
 
-void	simple(t_node **a, t_node **b, t_config *cfg)
+static void	selection_sort(t_node **a, t_node **b, t_config *cfg)
 {
 	int		size;
 	t_node	*min;
 	int		pos;
 
-	if (!a || !b)
-		return ;
 	while (*a != NULL && ft_is_sorted(*a) == 0)
 	{
 		size = ft_lssize(*a);
@@ -94,4 +92,21 @@ void	simple(t_node **a, t_node **b, t_config *cfg)
 	}
 	while (*b != NULL)
 		pa(a, b, cfg);
+}
+
+void	simple(t_node **a, t_node **b, t_config *cfg)
+{
+	int	size;
+
+	if (!a || !b || !*a || ft_is_sorted(*a))
+		return ;
+	size = ft_lssize(*a);
+	if (size == 2)
+		sa(a, cfg);
+	else if (size == 3)
+		sort_three(a, cfg);
+	else if (size <= 5)
+		sort_five(a, b, cfg);
+	else
+		selection_sort(a, b, cfg);
 }
