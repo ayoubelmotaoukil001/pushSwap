@@ -13,14 +13,14 @@
 NAME		= push_swap
 BONUS		= checker
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -Iincludes -Ilibft
+CFLAGS		= -Wall -Wextra -Werror -Iincludes
 RM			= rm -f
-LIBFT		= libft/libft.a
 
 SRCS		= srcs/main.c \
 			  srcs/parse.c \
 			  srcs/parsing_utils.c \
 			  srcs/push_swap_utils.c \
+			  srcs/ft_split.c \
 			  srcs/stack_init.c \
 			  srcs/disorder.c \
 			  srcs/ops_swap.c \
@@ -31,11 +31,13 @@ SRCS		= srcs/main.c \
 			  srcs/algo_medium.c \
 			  srcs/algo_medium_utils.c \
 			  srcs/algo_complex.c \
-			  srcs/algo_adaptive.c
+			  srcs/algo_adaptive.c \
+			  srcs/print_bench.c
 
 BONUS_SRCS	= srcs/parse.c \
 			  srcs/parsing_utils.c \
 			  srcs/push_swap_utils.c \
+			  srcs/ft_split.c \
 			  srcs/stack_init.c \
 			  srcs/ops_swap.c \
 			  srcs/ops_push.c \
@@ -49,27 +51,22 @@ BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(LIBFT):
-	$(MAKE) -C libft
-
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 bonus: $(BONUS)
 
-$(BONUS): $(LIBFT) $(BONUS_OBJS)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
+$(BONUS): $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS) $(BONUS_OBJS)
-	$(MAKE) -C libft clean
 
 fclean: clean
 	$(RM) $(NAME) $(BONUS)
-	$(MAKE) -C libft fclean
 
 re: fclean all
 

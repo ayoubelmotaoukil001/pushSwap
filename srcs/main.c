@@ -44,9 +44,10 @@ int	main(int argc, char **argv)
 	if (cfg.strategy == START_NONE)
 		cfg.strategy = START_ADAPTIVE;
 	disorder = compute_disorder(stack_a);
-	(void)disorder;
 	if (!ft_is_sorted(stack_a))
 		run_strategy(&stack_a, &stack_b, &cfg);
+	if (cfg.bench)
+		print_bench(disorder, &cfg);
 	ft_free_stack(&stack_a);
 	return (0);
 }

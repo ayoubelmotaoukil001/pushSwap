@@ -108,5 +108,6 @@ int		get_size_of_number(int n);
 void	complex(t_node **a, t_node **b, t_config *cfg);
 double	compute_disorder(t_node *a);
 void	adaptive(t_node **a, t_node **b, t_config *cfg);
+void	print_bench(double dis, t_config *cfg);
 
 #endif
