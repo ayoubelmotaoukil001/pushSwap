@@ -12,12 +12,12 @@
 
 #include "push_swap.h"
 
-static void	print_strategy(t_config *cfg, double dis);
-static void	print_adaptive_strategy(double dis);
+static void	print_strategy(t_config *cfg, double dis, int size);
+static void	print_adaptive_strategy(double dis, int size);
 static void	ft_putnbr_fd(int n, int fd);
 static void	print_ops(t_config *cfg);
 
-void	print_bench(double dis, t_config *cfg)
+void	print_bench(double dis, t_config *cfg, int size)
 {
 	int	scaled;
 	int	fraction;
@@ -33,7 +33,7 @@ void	print_bench(double dis, t_config *cfg)
 		write(2, "0", 1);
 	ft_putnbr_fd(fraction, 2);
 	write(2, "%\n", 2);
-	print_strategy(cfg, dis);
+	print_strategy(cfg, dis, size);
 	print_ops(cfg);
 	write(2, " rrb: ", sizeof(" rrb: ") - 1);
 	ft_putnbr_fd(cfg->ops.rrb, 2);
@@ -42,17 +42,17 @@ void	print_bench(double dis, t_config *cfg)
 	write(2, "\n", 1);
 }
 
-static void	print_adaptive_strategy(double dis)
+static void	print_adaptive_strategy(double dis, int size)
 {
-	if (dis < 0.2)
+	if (dis < 0.2 && size <= 50)
 		write(2, "O(n²)\n", sizeof("O(n²)\n") - 1);
-	else if (dis >= 0.2 && dis < 0.5)
+	else if (dis < 0.5)
 		write(2, "O(n√n)\n", sizeof("O(n√n)\n") - 1);
 	else
 		write(2, "O(n log n)\n", sizeof("O(n log n)\n") - 1);
 }
 
-static void	print_strategy(t_config *cfg, double dis)
+static void	print_strategy(t_config *cfg, double dis, int size)
 {
 	if (!cfg)
 		return ;
@@ -60,7 +60,7 @@ static void	print_strategy(t_config *cfg, double dis)
 	{
 		write(2, "[bench] strategy: Adaptive / ",
 			sizeof("[bench] strategy: Adaptive / ") - 1);
-		print_adaptive_strategy(dis);
+		print_adaptive_strategy(dis, size);
 	}
 	else if (cfg->strategy == START_SIMPLE)
 		write(2, "[bench] strategy: Simple / O(n²)\n",

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mota <ael-mota@student.42.fr>          +#+  +:+       +#+         #
+#    By: ayoub <ayoub@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/21 02:32:00 by ael-mota          #+#    #+#              #
-#    Updated: 2026/12/26 03:45:30 by ael-mota         ###   ########.fr        #
+#    Updated: 2027/01/01 02:12:52 by ayoub            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,10 +38,6 @@ BONUS_SRCS	= srcs/parse.c \
 			  srcs/push_swap_utils.c \
 			  srcs/ft_split.c \
 			  srcs/stack_init.c \
-			  srcs/ops_swap.c \
-			  srcs/ops_push.c \
-			  srcs/ops_rotate.c \
-			  srcs/ops_rev_rotate.c \
 			  srcs/checker_bonus.c \
 			  srcs/checker_exec_bonus.c
 
@@ -60,6 +56,9 @@ $(BONUS): $(BONUS_OBJS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJS): includes/push_swap.h
+srcs/checker_bonus.o srcs/checker_exec_bonus.o: includes/push_swap.h includes/push_swap_bonus.h
 
 clean:
 	$(RM) $(OBJS) $(BONUS_OBJS)

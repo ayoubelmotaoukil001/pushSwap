@@ -47,7 +47,7 @@ int	main(int argc, char **argv)
 	if (!ft_is_sorted(stack_a))
 		run_strategy(&stack_a, &stack_b, &cfg);
 	if (cfg.bench)
-		print_bench(disorder, &cfg);
+		print_bench(disorder, &cfg, ft_lssize(stack_a));
 	ft_free_stack(&stack_a);
 	return (0);
 }

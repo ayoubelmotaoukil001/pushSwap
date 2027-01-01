@@ -15,6 +15,7 @@ This implementation targets the 42 `push_swap` v1.3 specification and provides:
   - `--adaptive` (default; dynamically selects among the three strategies based on initial stack disorder)
 - **Initial disorder metric** (`compute_disorder`) computed on stack A prior to executing any sorting operations.
 - **Optional benchmark mode** (`--bench`) that writes disorder, chosen strategy/complexity, total operations, and per-instruction counts to `stderr` without polluting the instruction stream on `stdout`.
+- **Bonus `checker` program** (`make bonus`) that reads instructions from `stdin`, executes them silently on stacks A and B, and verifies whether stack A ends sorted with stack B empty.
 
 ---
 
@@ -26,13 +27,15 @@ The project compiles standalone with **no external `libft` dependency** (require
 
 ```bash
 make        # Build ./push_swap (-Wall -Wextra -Werror -Iincludes, no relinking)
+make bonus  # Build ./checker (-Wall -Wextra -Werror -Iincludes, no relinking)
 make clean  # Remove object files (*.o)
 make fclean # Remove object files and binaries
 make re     # Full rebuild (fclean + all)
 ```
 
-**Allowed external libc functions** (verified via `nm -u ./push_swap`):
-- `malloc`, `free`, `write`
+**Allowed external libc functions** (verified via `nm -u`):
+- `./push_swap`: `malloc`, `free`, `write`
+- `./checker`: `malloc`, `free`, `read`, `write`
 
 ### Usage
 
@@ -49,11 +52,12 @@ make re     # Full rebuild (fclean + all)
 # Quoted and mixed arguments
 ./push_swap "4 67 3" 87 23
 
-# Verify output with 42's checker_linux
+# Verify output with the bonus checker (or 42's checker_linux)
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
 ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
 
 # Enable --bench and capture diagnostics separately from stdout
-ARG="4 67 3 87 23"; ./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
+ARG="4 67 3 87 23"; ./push_swap --bench $ARG 2> bench.txt | ./checker $ARG
 cat bench.txt
 ```
 
@@ -200,12 +204,12 @@ Implements binary LSD (least-significant-bit) radix sort (`radix_sort`):
 
 ### Adaptive Strategy (`--adaptive`, default — `srcs/algo_adaptive.c`)
 
-`adaptive()` computes `dis = compute_disorder(*a)` and dispatches according to the same thresholds reported by `print_adaptive_strategy()` in `srcs/print_bench.c`:
+`adaptive()` computes `dis = compute_disorder(*a)` and `size = ft_lssize(*a)`, and dispatches according to the same thresholds reported by `print_adaptive_strategy()` in `srcs/print_bench.c`:
 
-| Disorder Range | Dispatched Function | Bench Complexity Label | Rationale |
+| Condition | Dispatched Function | Bench Complexity Label | Rationale |
 | :--- | :--- | :--- | :--- |
-| `dis < 0.2` | `simple()` | `O(n²)` | Low-disorder inputs can trigger `selection_sort`'s early exit (`!ft_is_sorted(*a)`) without full redistribution. |
-| `0.2 <= dis < 0.5` | `medium()` | `O(n√n)` | Moderate disorder benefits from chunk windowing with low constant factors (`< 700` for 100, `< 5500` for 500). |
+| `dis < 0.2 && size <= 50` | `simple()` | `O(n²)` | Small low-disorder inputs can trigger `selection_sort`'s early exit (`!ft_is_sorted(*a)`) without full redistribution. |
+| `dis < 0.5` (`0.2 <= dis < 0.5`, or `dis < 0.2 && size > 50`) | `medium()` | `O(n√n)` | Moderate disorder and larger low-disorder stacks avoid $O(n^2)$ blow-up and benefit from chunk windowing with low constant factors (`< 700` for 100, `< 5500` for 500). |
 | `dis >= 0.5` | `complex()` | `O(n log n)` | High disorder gets the deterministic $O(n \log n)$ ceiling of binary LSD radix sort. |
 
 **Observed trade-off:** Uniformly random permutations have an expected disorder of `0.50`, so roughly half of random inputs satisfy `dis >= 0.5` and dispatch to `--complex` (`1084` ops for 100, `6784` ops for 500 — consistently in the Good tier), while the other half satisfy `dis < 0.5` and dispatch to `--medium` (consistently in the Excellent tier).
@@ -227,9 +231,18 @@ Mandatory verification was performed using `norminette`, `nm -u` (confirming onl
 
 ---
 
-## Bonus Status
+## Bonus (`checker`)
 
-The bonus `checker` program (`includes/push_swap_bonus.h`, `srcs/checker_bonus.c`, `srcs/checker_exec_bonus.c`, and the `bonus` rule in `Makefile`) is currently scaffolded with placeholder files and is **planned / in progress** as collaborative work by both learners. All mandatory sorting outputs were validated against a full stack-operation simulator and are compatible with 42's `checker_linux`.
+The bonus `checker` program is implemented in `includes/push_swap_bonus.h`, `srcs/checker_bonus.c`, and `srcs/checker_exec_bonus.c`, reusing the shared parsing and stack modules (`srcs/parse.c`, `srcs/parsing_utils.c`, `srcs/push_swap_utils.c`, `srcs/ft_split.c`, `srcs/stack_init.c`) and built via `make bonus`.
+
+- **Execution (`checker_exec_bonus`)**: supports all 11 operations (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`) silently using the same circular doubly-linked list logic as `srcs/ops_*.c`, treating valid operations on empty or single-element stacks as no-ops.
+- **Input reading (`read_exec`)**: reads instructions byte-by-byte from `stdin` via `read(0, &c, 1)` up to `\n`, rejecting empty lines, unknown instructions, overlong tokens, or trailing data without a terminating newline.
+- **Output & exit behavior**:
+  - No arguments (`argc == 1`): exits silently with status `0`.
+  - Stack A sorted and stack B empty: prints `OK\n` to `stdout` and exits with status `0`.
+  - Stack A unsorted or stack B non-empty: prints `KO\n` to `stdout` and exits with status `0`.
+  - Invalid arguments or invalid instruction on `stdin`: frees both stacks, writes `Error\n` to `stderr`, and exits with status `1`.
+- **Verification**: validated with `norminette`, `nm -u ./checker` (`malloc`, `free`, `read`, `write`), Valgrind (0 leaks across `OK`, `KO`, and error paths), and end-to-end piped tests against `./push_swap`.
 
 ---
 
@@ -247,7 +260,7 @@ The bonus `checker` program (`includes/push_swap_bonus.h`, `srcs/checker_bonus.c
 
 ### Shared (ael-mota & sel-khya)
 - **Shared infrastructure & integration**: `srcs/stack_init.c`, `srcs/algo_adaptive.c`, `srcs/ft_split.c`, `includes/push_swap.h`, and `Makefile`.
-- **Design & verification**: `t_config` / `t_ops` interface design, adaptive disorder threshold alignment between `algo_adaptive.c` and `print_bench.c`, edge-case and benchmark testing, Valgrind leak auditing, Norminette verification, documentation, and planned bonus `checker` development.
+- **Design & verification**: `t_config` / `t_ops` interface design, adaptive disorder threshold alignment between `algo_adaptive.c` and `print_bench.c`, edge-case and benchmark testing, Valgrind leak auditing, Norminette verification, documentation, and bonus `checker` implementation (`includes/push_swap_bonus.h`, `srcs/checker_bonus.c`, `srcs/checker_exec_bonus.c`).
 
 ---
 

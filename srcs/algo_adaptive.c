@@ -42,13 +42,15 @@ double	compute_disorder(t_node *a)
 void	adaptive(t_node **a, t_node **b, t_config *cfg)
 {
 	double	dis;
+	int		size;
 
 	if (!a || !b || !*a || ft_is_sorted(*a))
 		return ;
 	dis = compute_disorder(*a);
-	if (dis < 0.2)
+	size = ft_lssize(*a);
+	if (dis < 0.2 && size <= 50)
 		simple(a, b, cfg);
-	else if (dis >= 0.2 && dis < 0.5)
+	else if (dis < 0.5)
 		medium(a, b, cfg);
 	else
 		complex(a, b, cfg);
